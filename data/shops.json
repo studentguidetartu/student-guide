@@ -1,0 +1,60 @@
+[
+  {
+    "id": "sample-cafe-1",
+    "name": "Sample Local Cafe",
+    "category": "cafe",
+    "categoryLabel": "Cafe",
+    "priceRange": "€",
+    "shortIntro": "Cozy spot near the city center with specialty coffee and quiet seats.",
+    "mapsUrl": "https://maps.google.com/?q=Tartu+Town+Hall+Square",
+    "websiteUrl": "https://example.com",
+    "instagramUrl": "https://instagram.com",
+    "tags": ["English OK", "Card OK", "Takeaway", "Solo OK", "Veg OK"],
+    "hours": {
+      "Mon-Fri": "08:30-19:00",
+      "Sat-Sun": "10:00-18:00"
+    },
+    "topPicks": [
+      { "item": "Flat White", "price": "€3.50" },
+      { "item": "Cinnamon Bun", "price": "€2.80" }
+    ]
+  },
+  {
+    "id": "sample-food-1",
+    "name": "Sample Tartu Kitchen",
+    "category": "food",
+    "categoryLabel": "Food",
+    "priceRange": "€€",
+    "shortIntro": "Hearty daily lunch specials loved by local students.",
+    "mapsUrl": "https://maps.google.com/?q=University+of+Tartu",
+    "websiteUrl": null,
+    "instagramUrl": "https://instagram.com",
+    "tags": ["English OK", "Card OK", "Student -10%"],
+    "hours": {
+      "Mon-Sat": "11:00-21:00",
+      "Sun": "Closed"
+    },
+    "topPicks": [
+      { "item": "Daily Lunch Bowl", "price": "€6.90" }
+    ]
+  },
+  {
+    "id": "sample-pub-1",
+    "name": "Sample Old Town Pub",
+    "category": "pub",
+    "categoryLabel": "Pub",
+    "priceRange": "€",
+    "shortIntro": "Relaxed evening spot with local drinks and friendly staff.",
+    "mapsUrl": "https://maps.google.com/?q=Tartu+Old+Town",
+    "websiteUrl": null,
+    "instagramUrl": null,
+    "tags": ["English OK", "Card OK"],
+    "hours": {
+      "Tue-Sun": "17:00-00:00",
+      "Mon": "Closed"
+    },
+    "topPicks": [
+      { "item": "Local Craft Beer", "price": "€4.50" }
+    ]
+  }
+]

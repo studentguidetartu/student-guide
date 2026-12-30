@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Guide | Tartu Local Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Cloudflare Web Analytics-->
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="logo">Student Guide</h1>
+      <p class="subtitle">Hand-picked local spots in Tartu for exchange students</p>
+    </header>
+
+    <nav class="categories" id="category-filters" aria-label="Category filter">
+      <button class="cat-btn is-active" data-category="all">All</button>
+      <button class="cat-btn" data-category="food">Food</button>
+      <button class="cat-btn" data-category="fashion">Fashion</button>
+      <button class="cat-btn" data-category="cafe">Cafe</button>
+      <button class="cat-btn" data-category="pub">Pub</button>
+    </nav>
+
+    <main class="shop-list" id="shop-list" aria-live="polite">
+      <!-- app.js-->
+    </main>
+
+    <footer class="footer">
+      <p>Student Guide - Exchange Student Project (Pilot V1)</p>
+      <p>
+        <a href="mailto:student.guide.tartu@gmail.com">student.guide.tartu@gmail.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- 詳細モーダル -->
+  <div class="modal-overlay" id="shop-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
