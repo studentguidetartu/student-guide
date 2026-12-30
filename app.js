@@ -35,19 +35,6 @@ const renderShops = (shops) => {
         ? `<div class="deal-badge">${tagIconSvg}<span>${shop.deal}</span></div>`
         : "";
 
-      const websiteBtn = hasValue(shop.websiteUrl)
-        ? `<a class="btn btn-outline" href="${shop.websiteUrl}" target="_blank" rel="noopener noreferrer">Website</a>`
-        : "";
-
-      const instaBtn = hasValue(shop.instagramUrl)
-        ? `<a class="btn btn-outline" href="${shop.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a>`
-        : "";
-
-      const subActionsHtml =
-        websiteBtn || instaBtn
-          ? `<div class="shop-sub-actions">${websiteBtn}${instaBtn}</div>`
-          : "";
-
       const metaParts = [shop.priceRange, shop.categoryLabel].filter(hasValue).join(" · ");
 
       return `
@@ -62,7 +49,6 @@ const renderShops = (shops) => {
             ${hasValue(shop.shortIntro) ? `<p class="shop-intro">${shop.shortIntro}</p>` : ""}
             <div class="shop-actions">
               <a class="btn btn-primary" href="${shop.mapsUrl}" target="_blank" rel="noopener noreferrer">${mapIconSvg}<span>Open in Maps</span></a>
-              ${subActionsHtml}
             </div>
           </div>
         </article>
