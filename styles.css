@@ -25,7 +25,8 @@ body {
 }
 
 .app {
-  max-width: 393px;
+  width: 100%;
+  max-width: 412px;
   margin: 0 auto;
   min-height: 100vh;
   background-color: var(--bg);
@@ -35,14 +36,27 @@ body {
 /* Guide header */
 .header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 75px;
   padding: 14px 16px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-top: none;
   box-shadow: var(--shadow);
+}
+
+.header-brand {
+  min-width: 0;
+  flex: 1;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .logo {
@@ -53,10 +67,39 @@ body {
   line-height: 1.2;
 }
 
+.logo-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
 .subtitle {
   font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.menu-btn svg {
+  width: 22px;
+  height: 22px;
 }
 
 /* Category filters (horizontal scroll) */
@@ -86,6 +129,7 @@ body {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -103,6 +147,13 @@ body {
   padding: 0 16px 16px;
 }
 
+.empty-state {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 24px 0;
+}
+
 .shop-card {
   display: flex;
   flex-direction: column;
@@ -114,9 +165,42 @@ body {
   overflow: hidden;
 }
 
+.shop-card-media {
+  padding: 12px 12px 0;
+}
+
+.shop-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  background-color: #F1F5F9;
+}
+
 .shop-card-body {
   width: 100%;
   padding: 14px 16px 16px;
+}
+
+.deal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.deal-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .shop-card-top {
@@ -155,14 +239,21 @@ body {
 /* Buttons */
 .shop-actions {
   display: flex;
+  flex-direction: column;
   gap: 8px;
   margin-top: 14px;
+}
+
+.shop-sub-actions {
+  display: flex;
+  gap: 8px;
 }
 
 .btn {
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  gap: 6px;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
@@ -172,8 +263,14 @@ body {
   border: none;
 }
 
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
 .btn-primary {
-  flex: 1;
+  width: 100%;
   background-color: var(--primary);
   color: #FFFFFF;
 }
@@ -183,10 +280,12 @@ body {
 }
 
 .btn-outline {
+  flex: 1;
   background-color: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  padding: 10px 14px;
+  font-size: 13px;
+  padding: 8px 12px;
 }
 
 /* Footer */
@@ -220,7 +319,7 @@ body {
 .modal-sheet {
   position: relative;
   width: 100%;
-  max-width: 393px;
+  max-width: 412px;
   max-height: 85vh;
   overflow-y: auto;
   background-color: var(--surface);

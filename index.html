@@ -10,21 +10,36 @@
 <body>
   <div class="app">
     <header class="header">
-      <h1 class="logo">Student Guide</h1>
-      <p class="subtitle">Hand-picked local spots in Tartu for exchange students</p>
+      <div class="header-brand">
+        <div class="logo-row">
+          <h1 class="logo">Student Guide</h1>
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <p class="subtitle">Curated food, thrift &amp; daily spots for exchange students</p>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
     </header>
 
     <nav class="categories" id="category-filters" aria-label="Category filter">
-      <button class="cat-btn is-active" data-category="all">All</button>
-      <button class="cat-btn" data-category="deals">Deals</button>
-      <button class="cat-btn" data-category="food">Food</button>
-      <button class="cat-btn" data-category="fashion">Fashion</button>
-      <button class="cat-btn" data-category="cafe">Cafe</button>
-      <button class="cat-btn" data-category="pub">Pub</button>
+      <button class="cat-btn is-active" type="button" data-category="all">All</button>
+      <button class="cat-btn" type="button" data-category="deals">Deals</button>
+      <button class="cat-btn" type="button" data-category="food">Food</button>
+      <button class="cat-btn" type="button" data-category="fashion">Fashion</button>
+      <button class="cat-btn" type="button" data-category="cafe">Cafe</button>
+      <button class="cat-btn" type="button" data-category="pub">Pub</button>
     </nav>
 
     <main class="shop-list" id="shop-list" aria-live="polite">
-      <!-- app.js-->
+      <!-- app.js -->
     </main>
 
     <footer class="footer">
@@ -38,7 +53,7 @@
   <!-- 詳細モーダル -->
   <div class="modal-overlay" id="shop-modal" hidden>
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
       <div id="modal-content"></div>
     </div>
   </div>
