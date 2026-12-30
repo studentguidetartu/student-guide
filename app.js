@@ -35,7 +35,7 @@ const renderShops = (shops) => {
         ? `<div class="deal-badge">${tagIconSvg}<span>${shop.deal}</span></div>`
         : "";
 
-      const metaParts = [shop.priceRange, shop.categoryLabel].filter(hasValue).join(" · ");
+      const categoryLabel = hasValue(shop.categoryLabel) ? shop.categoryLabel : "";
 
       return `
         <article class="shop-card">
@@ -45,7 +45,7 @@ const renderShops = (shops) => {
             <div class="shop-card-top">
               <h2 class="shop-name">${shop.name}</h2>
             </div>
-            ${metaParts ? `<p class="shop-meta">${metaParts}</p>` : ""}
+            ${categoryLabel ? `<p class="shop-meta">${categoryLabel}</p>` : ""}
             ${hasValue(shop.shortIntro) ? `<p class="shop-intro">${shop.shortIntro}</p>` : ""}
             <div class="shop-actions">
               <a class="btn btn-primary" href="${shop.mapsUrl}" target="_blank" rel="noopener noreferrer">${mapIconSvg}<span>Open in Maps</span></a>
