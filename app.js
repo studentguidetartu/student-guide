@@ -1,81 +1,74 @@
 const shopListEl = document.getElementById("shop-list");
 const filterEl = document.getElementById("category-filters");
-const modalEl = document.getElementById("shop-modal");
-const modalContentEl = document.getElementById("modal-content");
-const modalCloseBtn = document.getElementById("modal-close");
 
 let allShops = [];
+
+const hasValue = (val) => typeof val === "string" ? val.trim().length > 0 : Boolean(val);
+
+const mapIconSvg = `
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M11.875 3.875L5.875 0.875L0.875 3.875V16.875L5.875 13.875M5.875 0.875V13.875M5.875 13.875L11.875 16.875L16.875 13.875V0.875L11.875 3.875M11.875 3.875V16.875" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+  </svg>
+`;
+
+const tagIconSvg = `
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+  </svg>
+`;
 
 // render shop cards
 const renderShops = (shops) => {
   if (shops.length === 0) {
-    shopListEl.innerHTML = `<p style="color:#475569;font-size:0.9rem;">No venues in this category yet.</p>`;
+    shopListEl.innerHTML = `<p class="empty-state">No venues in this category yet.</p>`;
     return;
   }
 
   shopListEl.innerHTML = shops
-    .map(
-      (shop) => `
-      <article class="shop-card">
-        <div class="shop-card-body">
-          <div class="shop-card-top">
-            <h2 class="shop-name">${shop.name}</h2>
-            <span class="shop-price">${shop.priceRange}</span>
+    .map((shop) => {
+      const imageHtml = hasValue(shop.image)
+        ? `<div class="shop-card-media"><img class="shop-card-image" src="${shop.image}" alt="${shop.name}" loading="lazy" /></div>`
+        : "";
+
+      const dealHtml = hasValue(shop.deal)
+        ? `<div class="deal-badge">${tagIconSvg}<span>${shop.deal}</span></div>`
+        : "";
+
+      const websiteBtn = hasValue(shop.websiteUrl)
+        ? `<a class="btn btn-outline" href="${shop.websiteUrl}" target="_blank" rel="noopener noreferrer">Website</a>`
+        : "";
+
+      const instaBtn = hasValue(shop.instagramUrl)
+        ? `<a class="btn btn-outline" href="${shop.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a>`
+        : "";
+
+      const subActionsHtml =
+        websiteBtn || instaBtn
+          ? `<div class="shop-sub-actions">${websiteBtn}${instaBtn}</div>`
+          : "";
+
+      const metaParts = [shop.priceRange, shop.categoryLabel].filter(hasValue).join(" · ");
+
+      return `
+        <article class="shop-card">
+          ${imageHtml}
+          <div class="shop-card-body">
+            ${dealHtml}
+            <div class="shop-card-top">
+              <h2 class="shop-name">${shop.name}</h2>
+            </div>
+            ${metaParts ? `<p class="shop-meta">${metaParts}</p>` : ""}
+            ${hasValue(shop.shortIntro) ? `<p class="shop-intro">${shop.shortIntro}</p>` : ""}
+            <div class="shop-actions">
+              <a class="btn btn-primary" href="${shop.mapsUrl}" target="_blank" rel="noopener noreferrer">${mapIconSvg}<span>Open in Maps</span></a>
+              ${subActionsHtml}
+            </div>
           </div>
-          <p class="shop-meta">${shop.categoryLabel}</p>
-          <p class="shop-intro">${shop.shortIntro}</p>
-          <div class="shop-actions">
-            <a class="btn btn-primary" href="${shop.mapsUrl}" target="_blank" rel="noopener noreferrer">Open in Maps</a>
-            <button class="btn btn-outline" data-detail-id="${shop.id}">Details</button>
-          </div>
-        </div>
-      </article>
-    `
-    )
+        </article>
+      `;
+    })
     .join("");
-};
-
-// open modal with shop details
-const openModal = (shop) => {
-  const tagsHtml = shop.tags.map((t) => `<span class="tag">${t}</span>`).join("");
-  const hoursHtml = Object.entries(shop.hours)
-    .map(([day, time]) => `<li><span>${day}</span><span>${time}</span></li>`)
-    .join("");
-  const picksHtml = shop.topPicks
-    .map((p) => `<li><span>${p.item}</span><span>${p.price}</span></li>`)
-    .join("");
-
-  const websiteBtn = shop.websiteUrl
-    ? `<a class="btn btn-outline" href="${shop.websiteUrl}" target="_blank" rel="noopener noreferrer">Website</a>`
-    : "";
-  const instaBtn = shop.instagramUrl
-    ? `<a class="btn btn-outline" href="${shop.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a>`
-    : "";
-
-  modalContentEl.innerHTML = `
-    <h2 id="modal-title" class="shop-name">${shop.name}</h2>
-    <p class="shop-meta">${shop.categoryLabel} · ${shop.priceRange}</p>
-    <p class="shop-intro">${shop.shortIntro}</p>
-    <div class="tags">${tagsHtml}</div>
-
-    <div class="detail-section">
-      <h3>Hours</h3>
-      <ul class="detail-list">${hoursHtml}</ul>
-    </div>
-
-    <div class="detail-section">
-      <h3>Top Picks</h3>
-      <ul class="detail-list">${picksHtml}</ul>
-    </div>
-
-    <div class="shop-actions" style="margin-top:16px;">
-      <a class="btn btn-primary" href="${shop.mapsUrl}" target="_blank" rel="noopener noreferrer">Open in Maps</a>
-      ${websiteBtn}
-      ${instaBtn}
-    </div>
-  `;
-
-  modalEl.hidden = false;
 };
 
 // category filter
@@ -87,22 +80,13 @@ filterEl.addEventListener("click", (e) => {
   btn.classList.add("is-active");
 
   const cat = btn.dataset.category;
-  const filtered = cat === "all" ? allShops : allShops.filter((s) => s.category === cat);
+  let filtered = allShops;
+  if (cat === "deals") {
+    filtered = allShops.filter((s) => hasValue(s.deal));
+  } else if (cat !== "all") {
+    filtered = allShops.filter((s) => s.category === cat);
+  }
   renderShops(filtered);
-});
-
-// detail button
-shopListEl.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-detail-id]");
-  if (!btn) return;
-  const shop = allShops.find((s) => s.id === btn.dataset.detailId);
-  if (shop) openModal(shop);
-});
-
-// close modal
-modalCloseBtn.addEventListener("click", () => (modalEl.hidden = true));
-modalEl.addEventListener("click", (e) => {
-  if (e.target === modalEl) modalEl.hidden = true;
 });
 
 // call init function to fetch data and render shops
