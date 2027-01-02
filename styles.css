@@ -278,51 +278,18 @@ body {
   text-decoration: none;
 }
 
-/* Store Detail Modal */
-body.modal-open {
-  overflow: hidden;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 100;
-}
-
-.modal-overlay[hidden] {
-  display: none;
-}
-
-.modal-sheet {
+/* Store Detail Page */
+.detail-page {
   position: relative;
   width: 100%;
   max-width: 412px;
-  max-height: 90vh;
-  overflow-y: auto;
+  min-height: 100vh;
+  margin: 0 auto;
   background-color: var(--surface);
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  box-shadow: var(--shadow);
 }
 
-@media (max-width: 430px) {
-  .modal-overlay {
-    padding: 0;
-    align-items: flex-end;
-  }
-
-  .modal-sheet {
-    max-width: 100%;
-    max-height: 92vh;
-    border-radius: 20px 20px 0 0;
-  }
-}
-
-.modal-close {
+.detail-close {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -340,7 +307,7 @@ body.modal-open {
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
 }
 
-.modal-hero {
+.detail-hero {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
@@ -348,27 +315,27 @@ body.modal-open {
   background-color: #F1F5F9;
 }
 
-.modal-body {
-  padding: 18px 16px 20px;
+.detail-body {
+  padding: 18px 16px 28px;
 }
 
-.modal-body.no-image {
-  padding-top: 52px;
+.detail-body.no-image {
+  padding-top: 56px;
 }
 
-.modal-header {
+.detail-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
 }
 
-.modal-title-group {
+.detail-title-group {
   min-width: 0;
   flex: 1;
 }
 
-.modal-hours {
+.detail-hours {
   list-style: none;
   text-align: right;
   font-size: 11px;
@@ -377,23 +344,23 @@ body.modal-open {
   flex-shrink: 0;
 }
 
-.modal-body .deal-badge {
+.detail-body .deal-badge {
   margin-top: 12px;
   margin-bottom: 0;
 }
 
-.modal-body .shop-intro {
+.detail-body .shop-intro {
   margin-top: 12px;
 }
 
-.modal-tags-grid {
+.detail-tags-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-top: 16px;
 }
 
-.modal-tag-card {
+.detail-tag-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -406,25 +373,25 @@ body.modal-open {
   text-align: center;
 }
 
-.modal-tag-icon {
+.detail-tag-icon {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
   object-fit: contain;
 }
 
-.modal-tag-label {
+.detail-tag-label {
   font-size: 11px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.25;
 }
 
-.modal-section {
+.detail-section {
   margin-top: 18px;
 }
 
-.modal-section-title {
+.detail-section-title {
   font-size: 13px;
   font-weight: 700;
   color: var(--text);
@@ -496,14 +463,14 @@ body.modal-open {
   flex-shrink: 0;
 }
 
-.modal-actions {
+.detail-actions {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 20px;
 }
 
-.modal-actions .btn-primary {
+.detail-actions .btn-primary {
   flex: 1;
 }
 
@@ -521,4 +488,15 @@ body.modal-open {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
+}
+
+.detail-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 60vh;
+  padding: 56px 24px 24px;
 }
