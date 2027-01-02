@@ -338,18 +338,31 @@ body {
 .detail-hours {
   list-style: none;
   text-align: right;
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
   flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.detail-body .shop-name {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.detail-body .shop-meta {
+  font-size: 14px;
 }
 
 .detail-body .deal-badge {
+  font-size: 12px;
   margin-top: 12px;
   margin-bottom: 0;
 }
 
 .detail-body .shop-intro {
+  font-size: 14.5px;
+  line-height: 1.55;
   margin-top: 12px;
 }
 
@@ -374,17 +387,18 @@ body {
 }
 
 .detail-tag-icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   object-fit: contain;
 }
 
 .detail-tag-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.25;
+  word-break: break-word;
 }
 
 .detail-section {
@@ -392,7 +406,7 @@ body {
 }
 
 .detail-section-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 8px;
@@ -407,7 +421,7 @@ body {
 .top-pick-pill {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text);
   background-color: #F8FAFC;
@@ -443,13 +457,13 @@ body {
 }
 
 .website-card-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text);
 }
 
 .website-card-domain {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -472,6 +486,8 @@ body {
 
 .detail-actions .btn-primary {
   flex: 1;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .btn-icon-square {
