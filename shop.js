@@ -25,29 +25,26 @@ const fallbackTagIconSvg = `
 const externalLinkIconHtml = `<img class="website-card-external" src="assets/icons/webarrow.svg" alt="" aria-hidden="true" />`;
 
 const tagIconMap = {
-  "English OK": "assets/icons/engspoken.svg",
   "English Spoken": "assets/icons/engspoken.svg",
   "English Menu": "assets/icons/engmenu.svg",
   "Card OK": "assets/icons/creditcard.svg",
-  "Cash OK": "assets/icons/cash.svg",
+  "Cash Only": "assets/icons/cash.svg",
   "Takeaway": "assets/icons/takeaway.svg",
   "Solo OK": "assets/icons/solo.svg",
-  "Veg OK": "assets/icons/vegetarian.svg",
   "Vegetarian": "assets/icons/vegetarian.svg",
   "Vegan": "assets/icons/vegan.svg",
-  "Wifi": "assets/icons/wifi.svg",
   "Wi-Fi": "assets/icons/wifi.svg",
   "Outlet": "assets/icons/outlet.svg",
-  "Study": "assets/icons/study.svg",
-  "Sofa": "assets/icons/sofa.svg",
-  "Pet OK": "assets/icons/pet.svg",
+  "Good for Study": "assets/icons/study.svg",
+  "Sofa Seating": "assets/icons/sofa.svg",
   "Pet Friendly": "assets/icons/pet.svg",
   "Small Group": "assets/icons/smallgroup.svg",
   "Large Group": "assets/icons/largegroup.svg",
   "Happy Hour": "assets/icons/happyhour.svg",
   "Live Music": "assets/icons/livemusic.svg",
-  "Lunch": "assets/icons/lunch.svg",
-  "Regular Event": "assets/icons/regularevent.svg"
+  "Lunch Deal": "assets/icons/lunch.svg",
+  "Regular Event": "assets/icons/regularevent.svg",
+  "Student Discount": "assets/icons/studentdiscount.svg"
 };
 
 const getTagIconHtml = (tag) => {
