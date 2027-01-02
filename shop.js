@@ -22,13 +22,7 @@ const fallbackTagIconSvg = `
   </svg>
 `;
 
-const externalLinkSvg = `
-  <svg class="website-card-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-    <polyline points="15 3 21 3 21 9"></polyline>
-    <line x1="10" y1="14" x2="21" y2="3"></line>
-  </svg>
-`;
+const externalLinkIconHtml = `<img class="website-card-external" src="assets/icons/webarrow.svg" alt="" aria-hidden="true" />`;
 
 const tagIconMap = {
   "English OK": "assets/icons/engspoken.svg",
@@ -145,7 +139,7 @@ const renderDetail = (shop) => {
             <span class="website-card-title">Visit Website</span>
             <span class="website-card-domain">${getDomain(shop.websiteUrl)}</span>
           </span>
-          ${externalLinkSvg}
+          ${externalLinkIconHtml}
         </a>
       </div>
     `
