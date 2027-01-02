@@ -7,9 +7,9 @@
     "deal": "THU • -15% LUNCH",
     "image": "assets/images/pazzo-sample.jpg",
     "shortIntro": "Cozy spot near the city center with specialty coffee and quiet seats.",
-    "mapsUrl": "https://maps.google.com/?q=Tartu+Town+Hall+Square",
-    "websiteUrl": "https://example.com",
-    "instagramUrl": "https://instagram.com",
+    "mapsUrl": "https://www.google.com/maps/place/Pazzo+Restoran/@58.380966,26.7218245,17z/data=!3m1!4b1!4m6!3m5!1s0x46eb37665f445329:0x418a87462e9567c3!8m2!3d58.380966!4d26.7218245!16s%2Fg%2F11vpwmlx2m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "websiteUrl": "https://pazzo.ee/en/home/",
+    "instagramUrl": "https://www.instagram.com/pazzo.restoran?lqvp=bjYyeDM2a3I1djZ6",
     "tags": ["English OK", "Card OK", "Takeaway", "Solo OK", "Veg OK"],
     "hours": {
       "Mon-Fri": "8:30-19:00",
